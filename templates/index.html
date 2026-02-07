@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Language Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/speech.js') }}" defer></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Text to Sign Language Translator</h1>
+
+    <div class="card-container">
+
+        <!-- INPUT BOX -->
+        <div class="card">
+            <h2>Input</h2>
+
+            <form method="POST">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        name="text"
+                        id="textInput"
+                        placeholder="Type or speak..."
+                        value="{{ original_text }}"
+                        required
+                    >
+
+                    <button type="button" class="mic-btn" onclick="startSpeech()">
+                        🎤
+                    </button>
+                </div>
+
+                <button type="submit" class="translate-btn">
+                    Translate
+                </button>
+            </form>
+        </div>
+
+        <!-- OUTPUT BOX -->
+        <div class="card">
+            <h2>Output</h2>
+
+            {% if signs %}
+            <div class="output"
+                 style="display:flex; flex-wrap:wrap; justify-content:center;">
+                {% for img in signs %}
+                    <img
+                        src="{{ url_for('static', filename='signs/' + img) }}"
+                        style="width:280px; height:auto; margin:12px;"
+                    >
+                {% endfor %}
+            </div>
+            {% else %}
+                <p class="placeholder">Translated signs will appear here</p>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+
